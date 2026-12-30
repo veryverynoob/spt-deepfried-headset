@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>DeepFriedHeadsets</AssemblyName>
+    <RootNamespace>DeepFriedHeadsets</RootNamespace>
+    <Version>4.1.0</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- do not copy SPT / SemanticVersioning / other dependency DLLs next to the mod DLL -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+
+    <!-- Packages as used by other working 4.1.6 ports (ID renamed from SPTarkov.* to SPTushonka.* since 4.1.3).
+         If a 4.1.7 package exists on NuGet, use it. -->
+    <SptPrefix>SPTushonka</SptPrefix>
+    <SptVersion>4.1.6</SptVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="$(SptPrefix).Common" Version="$(SptVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="$(SptPrefix).DI" Version="$(SptVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="$(SptPrefix).Server.Core" Version="$(SptVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="config\config.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
